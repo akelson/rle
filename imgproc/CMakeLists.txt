@@ -1,6 +1,7 @@
 add_library(
     imgproc
     sparse_image.cpp
+    image.cpp
 )
 target_include_directories(
     imgproc

@@ -14,6 +14,24 @@ using Eigen::Vector;
 using Eigen::RowMajor;
 using Eigen::Index;
 
+void foo(const Map<const Array<float, Dynamic, Dynamic>>& m)
+{
+}
+
+void foo(std::span<const float> s)
+{
+}
+
+TEST(ConstMap, foo)
+{
+    Map<Array<float, Dynamic, Dynamic>> m(nullptr, 480, 640);
+    //foo(m);
+
+    std::span<float> s;
+
+    foo(s);
+}
+
 TEST(MapStorage, ctor)
 {
     std::allocator<float> alloc;
